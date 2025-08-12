@@ -1,0 +1,30 @@
+{% extends 'web/app/app_base.html' %}
+{% load i18n crispy_forms_tags %}
+
+{% block app %}
+<div class="app-card">
+    <div class="pg-content">
+        <h1 class="text-2xl font-bold">
+            {% if object %}
+                {% translate "Edit Post" %}
+            {% else %}
+                {% translate "Create Post" %}
+            {% endif %}
+        </h1>
+        <form method="post" class="mt-4">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="flex items-center gap-2 mt-4">
+                <button type="submit" class="btn btn-primary">
+                    {% if object %}
+                        {% translate "Update Post" %}
+                    {% else %}
+                        {% translate "Create Post" %}
+                    {% endif %}
+                </button>
+                <a href="{% url 'social_media_posts:post_list' %}" class="btn btn-link">{% translate "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

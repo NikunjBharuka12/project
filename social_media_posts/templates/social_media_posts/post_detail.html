@@ -1,0 +1,24 @@
+{% extends 'web/app/app_base.html' %}
+{% load i18n %}
+
+{% block app %}
+<div class="app-card">
+    <div class="pg-content">
+        <h1 class="text-2xl font-bold">{{ post.title }}</h1>
+        <div class="text-sm text-gray-500 mt-2">
+            <p><strong>{% translate "Published on:" %}</strong> {{ post.created_at|date:"F j, Y" }}</p>
+            <p><strong>{% translate "Last updated:" %}</strong> {{ post.updated_at|date:"F j, Y" }}</p>
+        </div>
+        <hr class="my-4">
+        <div class="prose">
+            {{ post.content|linebreaks }}
+        </div>
+        <hr class="my-4">
+        <div class="flex items-center gap-2">
+            <a href="{% url 'social_media_posts:post_edit' post.id %}" class="btn btn-outline">{% translate "Edit" %}</a>
+            <a href="{% url 'social_media_posts:post_confirm_delete' post.id %}" class="btn btn-outline btn-error">{% translate "Delete" %}</a>
+            <a href="{% url 'social_media_posts:post_list' %}" class="btn btn-link">{% translate "Back to Posts" %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

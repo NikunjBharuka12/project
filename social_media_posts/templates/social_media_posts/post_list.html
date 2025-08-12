@@ -1,0 +1,30 @@
+{% extends 'web/app/app_base.html' %}
+{% load i18n %}
+
+{% block app %}
+<div class="app-card">
+    <div class="pg-content">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold">{% translate "Social Media Posts" %}</h1>
+            <a href="{% url 'social_media_posts:post_create' %}" class="btn btn-primary">{% translate "Create New Post" %}</a>
+        </div>
+        <div class="mt-4">
+            <ul class="menu">
+                {% for post in posts %}
+                    <li class="border-b border-base-200">
+                        <div class="flex items-center justify-between w-full">
+                            <a href="{% url 'social_media_posts:post_detail' post.id %}">{{ post.title }}</a>
+                            <div>
+                                <a href="{% url 'social_media_posts:post_edit' post.id %}" class="btn btn-sm btn-outline">{% translate "Edit" %}</a>
+                                <a href="{% url 'social_media_posts:post_confirm_delete' post.id %}" class="btn btn-sm btn-outline btn-error">{% translate "Delete" %}</a>
+                            </div>
+                        </div>
+                    </li>
+                {% empty %}
+                    <li>{% translate "No posts have been created yet." %}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
